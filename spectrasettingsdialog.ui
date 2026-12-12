@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SpectraSettingsDialog</class>
+ <widget class="QDialog" name="SpectraSettingsDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>515</width>
+    <height>331</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Spectra Settings</string>
+  </property>
+  <widget class="QDialogButtonBox" name="MainButtonBox">
+   <property name="geometry">
+    <rect>
+     <x>315</x>
+     <y>260</y>
+     <width>171</width>
+     <height>36</height>
+    </rect>
+   </property>
+   <property name="orientation">
+    <enum>Qt::Orientation::Horizontal</enum>
+   </property>
+   <property name="standardButtons">
+    <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::Ok</set>
+   </property>
+  </widget>
+  <widget class="QGroupBox" name="groupBox">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>5</y>
+     <width>241</width>
+     <height>246</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string>Aperture Settings</string>
+   </property>
+   <widget class="QFrame" name="frame">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>20</y>
+      <width>241</width>
+      <height>226</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::Box</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Plain</enum>
+    </property>
+    <widget class="QLabel" name="label">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>10</y>
+       <width>51</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Width: </string>
+     </property>
+    </widget>
+    <widget class="QSpinBox" name="APWidthSpinBox">
+     <property name="geometry">
+      <rect>
+       <x>80</x>
+       <y>5</y>
+       <width>91</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="suffix">
+      <string> (pix)</string>
+     </property>
+     <property name="minimum">
+      <number>1</number>
+     </property>
+     <property name="maximum">
+      <number>100</number>
+     </property>
+     <property name="value">
+      <number>10</number>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_2">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>45</y>
+       <width>61</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Fit Type:</string>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="APFitTypeComboBox">
+     <property name="geometry">
+      <rect>
+       <x>80</x>
+       <y>40</y>
+       <width>121</width>
+       <height>25</height>
+      </rect>
+     </property>
+     <item>
+      <property name="text">
+       <string>Polynomial</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Spline</string>
+      </property>
+     </item>
+    </widget>
+    <widget class="QLabel" name="label_3">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>80</y>
+       <width>71</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Fit Order:</string>
+     </property>
+    </widget>
+    <widget class="QSpinBox" name="APFitOrderSpinBox">
+     <property name="geometry">
+      <rect>
+       <x>80</x>
+       <y>75</y>
+       <width>51</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="suffix">
+      <string/>
+     </property>
+     <property name="minimum">
+      <number>0</number>
+     </property>
+     <property name="maximum">
+      <number>10</number>
+     </property>
+     <property name="value">
+      <number>0</number>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="TraceAPCheckBox">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>170</y>
+       <width>81</width>
+       <height>23</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Trace AP</string>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="AutoSelectAPCheckBox">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>140</y>
+       <width>126</width>
+       <height>23</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Auto Select AP</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_4">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>115</y>
+       <width>116</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Min Peak for Ap:</string>
+     </property>
+    </widget>
+    <widget class="QSpinBox" name="MinPeakForApSpinBox">
+     <property name="geometry">
+      <rect>
+       <x>120</x>
+       <y>110</y>
+       <width>96</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="suffix">
+      <string> (adc)</string>
+     </property>
+     <property name="minimum">
+      <number>1</number>
+     </property>
+     <property name="maximum">
+      <number>65000</number>
+     </property>
+     <property name="singleStep">
+      <number>100</number>
+     </property>
+     <property name="value">
+      <number>1000</number>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="FitAPCheckBox">
+     <property name="geometry">
+      <rect>
+       <x>100</x>
+       <y>170</y>
+       <width>66</width>
+       <height>23</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Fit AP</string>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="EchelleCheckBox">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>195</y>
+       <width>76</width>
+       <height>23</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Echelle</string>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="RemoveHotPixsCheckBox">
+     <property name="geometry">
+      <rect>
+       <x>100</x>
+       <y>195</y>
+       <width>136</width>
+       <height>23</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Remove Hot Pixs</string>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QGroupBox" name="groupBox_2">
+   <property name="geometry">
+    <rect>
+     <x>265</x>
+     <y>5</y>
+     <width>241</width>
+     <height>221</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string>Dispersion Settings</string>
+   </property>
+   <widget class="QFrame" name="frame_2">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>20</y>
+      <width>241</width>
+      <height>201</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::Box</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Plain</enum>
+    </property>
+    <widget class="QLabel" name="label_6">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>10</y>
+       <width>61</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Fit Type:</string>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="DispFitTypeComboBox">
+     <property name="geometry">
+      <rect>
+       <x>80</x>
+       <y>5</y>
+       <width>121</width>
+       <height>25</height>
+      </rect>
+     </property>
+     <item>
+      <property name="text">
+       <string>Polynomial</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Spline</string>
+      </property>
+     </item>
+    </widget>
+    <widget class="QLabel" name="label_7">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>45</y>
+       <width>71</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Fit Order:</string>
+     </property>
+    </widget>
+    <widget class="QSpinBox" name="DispFitOrderSpinBox">
+     <property name="geometry">
+      <rect>
+       <x>80</x>
+       <y>40</y>
+       <width>51</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="suffix">
+      <string/>
+     </property>
+     <property name="minimum">
+      <number>0</number>
+     </property>
+     <property name="maximum">
+      <number>10</number>
+     </property>
+     <property name="value">
+      <number>0</number>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="FitDispersionCheckBox">
+     <property name="geometry">
+      <rect>
+       <x>150</x>
+       <y>45</y>
+       <width>76</width>
+       <height>23</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Fit Disp</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_8">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>80</y>
+       <width>116</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Min Wavelength:</string>
+     </property>
+    </widget>
+    <widget class="QDoubleSpinBox" name="MinWavelengthDoubleSpinBox">
+     <property name="geometry">
+      <rect>
+       <x>130</x>
+       <y>75</y>
+       <width>106</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="toolTip">
+      <string>Min Wavelength Guess (starting value)</string>
+     </property>
+     <property name="suffix">
+      <string> (A)</string>
+     </property>
+     <property name="minimum">
+      <double>4000.000000000000000</double>
+     </property>
+     <property name="maximum">
+      <double>7000.000000000000000</double>
+     </property>
+     <property name="singleStep">
+      <double>100.000000000000000</double>
+     </property>
+     <property name="value">
+      <double>5000.000000000000000</double>
+     </property>
+    </widget>
+    <widget class="QDoubleSpinBox" name="DispersionDoubleSpinBox">
+     <property name="geometry">
+      <rect>
+       <x>115</x>
+       <y>110</y>
+       <width>121</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="toolTip">
+      <string>Min Wavelength Guess (starting value)</string>
+     </property>
+     <property name="suffix">
+      <string> (A/pix)</string>
+     </property>
+     <property name="decimals">
+      <number>4</number>
+     </property>
+     <property name="minimum">
+      <double>-0.500000000000000</double>
+     </property>
+     <property name="maximum">
+      <double>0.500000000000000</double>
+     </property>
+     <property name="singleStep">
+      <double>100.000000000000000</double>
+     </property>
+     <property name="value">
+      <double>-0.100000000000000</double>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_9">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>115</y>
+       <width>81</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Dispersion:</string>
+     </property>
+    </widget>
+    <widget class="QGroupBox" name="groupBox_4">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>140</y>
+       <width>221</width>
+       <height>81</height>
+      </rect>
+     </property>
+     <property name="title">
+      <string>Dispersion Axis</string>
+     </property>
+     <widget class="QFrame" name="frame_4">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>20</y>
+        <width>221</width>
+        <height>36</height>
+       </rect>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::Box</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Shadow::Plain</enum>
+      </property>
+      <widget class="QRadioButton" name="HorizontalRadioButton">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>5</y>
+         <width>96</width>
+         <height>23</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Horizontal</string>
+       </property>
+      </widget>
+      <widget class="QRadioButton" name="VerticalRadioButton">
+       <property name="geometry">
+        <rect>
+         <x>115</x>
+         <y>5</y>
+         <width>76</width>
+         <height>23</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Vertical</string>
+       </property>
+      </widget>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QGroupBox" name="groupBox_5">
+   <property name="geometry">
+    <rect>
+     <x>5</x>
+     <y>255</y>
+     <width>281</width>
+     <height>71</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string>Spectra Type</string>
+   </property>
+   <widget class="QFrame" name="frame_5">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>20</y>
+      <width>281</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::Box</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Plain</enum>
+    </property>
+    <widget class="QRadioButton" name="CalContRadioButton">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>0</y>
+       <width>126</width>
+       <height>23</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Cal. Continuous</string>
+     </property>
+    </widget>
+    <widget class="QRadioButton" name="CalBLRadioButton">
+     <property name="geometry">
+      <rect>
+       <x>140</x>
+       <y>0</y>
+       <width>126</width>
+       <height>23</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Cal. Bright Line</string>
+     </property>
+    </widget>
+    <widget class="QRadioButton" name="ObjectRadioButton">
+     <property name="geometry">
+      <rect>
+       <x>5</x>
+       <y>25</y>
+       <width>76</width>
+       <height>23</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Object</string>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>MainButtonBox</sender>
+   <signal>accepted()</signal>
+   <receiver>SpectraSettingsDialog</receiver>
+   <slot>accept()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>248</x>
+     <y>254</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>157</x>
+     <y>274</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>MainButtonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>SpectraSettingsDialog</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>316</x>
+     <y>260</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>286</x>
+     <y>274</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+ <designerdata>
+  <property name="gridDeltaX">
+   <number>5</number>
+  </property>
+  <property name="gridDeltaY">
+   <number>5</number>
+  </property>
+  <property name="gridSnapX">
+   <bool>true</bool>
+  </property>
+  <property name="gridSnapY">
+   <bool>true</bool>
+  </property>
+  <property name="gridVisible">
+   <bool>true</bool>
+  </property>
+ </designerdata>
+</ui>
