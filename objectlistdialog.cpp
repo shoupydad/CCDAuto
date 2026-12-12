@@ -148,7 +148,10 @@ void ObjectListDialog::on_SelectButton_clicked() {
 //        repaint();
         strncpy(singleSettings.ObjectName, obj.name, sizeof(singleSettings.ObjectName));
         strncpy(seriesSettings.objectName, obj.name, sizeof(seriesSettings.objectName));
+<<<<<<< HEAD
         strncpy(spectraSeriesSettings.objectName, obj.name, sizeof(spectraSeriesSettings.objectName));
+=======
+>>>>>>> 76b5ed7e130f4a6dd3d4020b58dd31b235e7dd39
         strncpy(stackSettings.ObjectName, obj.name, sizeof(stackSettings.ObjectName));
         strncpy(photometrySettings.logBaseName, obj.name, sizeof(photometrySettings.logBaseName));
         sprintf(buffer, "*** Info - Object %s selected for single, series and stack exposures\n",
