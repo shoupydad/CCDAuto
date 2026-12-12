@@ -1889,11 +1889,8 @@ void DoDarkFrameSeries(void) {
         }
 
         CancelCurrentAcquire = false;
-        //        savePtr = iptr->dark_frame.frame;
-        //        iptr->dark_frame.frame = DFptr;
+        progressDialog->CancelRequested = false;
         snapImaging(ccd, &expose, &readout, iptr);
-        //        iptr->dark_frame.frame = savePtr;
-        //        memcpy(iptr->dark_frame.frame, DFptr, size_t(nbytes));
         if (progressDialog->CancelRequested || StopSeries) {
 
             // Free up dark frame memory
@@ -2136,11 +2133,8 @@ void DoBiasFrameSeries(void) {
             iframe, biasFrameSettings.exposureTime);
         mainWindow->StatusPrint(Message);
         CancelCurrentAcquire = false;
-//        savePtr = iptr->bias_frame.frame;
-//        iptr->bias_frame.frame = BFptr;
+        progressDialog->CancelRequested = false;
         snapImaging(ccd, &expose, &readout, iptr);
-//        iptr->bias_frame.frame = savePtr;
-//        memcpy(iptr->bias_frame.frame, BFptr, nbytes);
         if (progressDialog->CancelRequested || StopSeries) {
 
             // Free up bias frame memory

@@ -1717,6 +1717,9 @@ bool snapImaging(CCD *ccd, StartExposureParams2 *expose, StartReadoutParams *rea
                 ImageInProgress = false;
                 DontUpdate = false;
                 return false;
+            } else {
+                sprintf(Message, "*** Info - %s frame exposure finished...\n", FrameName[iFrameType]);
+                mainWindow->StatusPrint(Message);
             }
             if (ShowedImageProgress)
                 ShowImageProgress(nullptr, 0);
@@ -1728,8 +1731,13 @@ bool snapImaging(CCD *ccd, StartExposureParams2 *expose, StartReadoutParams *rea
             ImagingDownloadInProgress = true;
             sprintf(buffer, "Reading %s", FrameName[iFrameType]);
             mainWindow->SetCCDStatusText(buffer);
+            mainWindow->StatusPrint(buffer);
             usleep(500000);
+            sprintf(Message, "*** DEBUG - Calling GetImage...\n");
+            mainWindow->StatusPrint(Message);
             success = GetImage(ccd, readout, ! ImagingShutterClosed, image_data);
+            sprintf(Message, "*** DEBUG - Returned from GetImage...\n");
+            mainWindow->StatusPrint(Message);
             if (!success) {
                 sprintf(Message, "*** WARNING - Error reading out %s frame\n", FrameName[iFrameType]);
                 mainWindow->StatusPrint(Message);
