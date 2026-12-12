@@ -1,0 +1,32 @@
+*** Info - Receiving SBIG CCD Device...
+*** Info - Connected to SBIG CCD Device...
+*** DEBUG - Got property: DRIVER_INFO
+*** DEBUG - Got property: POLLING_PERIOD
+*** DEBUG - Got property: SIMULATION
+*** DEBUG - Got property: CONFIG_PROCESS
+*** DEBUG - Got property: ACTIVE_DEVICES
+*** DEBUG - Got property: DEVICE_PORT_TYPE
+*** DEBUG - Got property: DEBUG
+*** DEBUG - Got property: CCD_EXPOSURE
+*** DEBUG - Got property: CCD_ABORT_EXPOSURE
+*** DEBUG - Got property: CCD_FRAME
+*** DEBUG - Got property: CCD_BINNING
+*** DEBUG - Got property: FITS_HEADER
+*** DEBUG - Setting ccd temp to 0 deg.
+*** Info - Connected to SBIG CCD Device...
+*** DEBUG - Got property: CCD_INFO
+*** DEBUG - Got property: CCD_COMPRESSION
+*** DEBUG - Got property: CCD1
+*** DEBUG - Got property: TELESCOPE_TIMED_GUIDE_NS
+*** DEBUG - Got property: TELESCOPE_TIMED_GUIDE_WE
+*** DEBUG - Got property: CCD_FRAME_TYPE
+*** DEBUG - Got property: CCD_FRAME_RESET
+*** DEBUG - Got property: TELESCOPE_TYPE
+*** DEBUG - Got property: WCS_CONTROL
+*** DEBUG - Got property: UPLOAD_MODE
+*** DEBUG - Got property: UPLOAD_SETTINGS
+*** DEBUG - Got property: CCD_PRODUCT
+*** DEBUG - Got property: CCD_FAN
+*** DEBUG - Got property: CCD_COOLER
+*** DEBUG - Got property: CCD_COOLER_POWER
+*** DEBUG - Got property: CCD_IGNORE_ERRORS
