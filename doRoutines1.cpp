@@ -106,82 +106,94 @@ void stripTrailingBlanks(char *string)
 
 // Focuser do routines
 
-
 bool doFocuserConnect() {
 
-    return indiClient->ConnectToFocuser(INDI_FOCUSER_NAME);
+    return mainWindow->zwoEAFFocuser->Connect();
+//    return indiClient->ConnectToFocuser(INDI_FOCUSER_NAME);
 }
 
 
 bool doFocuserDisconnect() {
 
-    return indiClient->DisconnectFromFocuser(INDI_FOCUSER_NAME);
+    return mainWindow->zwoEAFFocuser->Disconnect();
+//    return indiClient->DisconnectFromFocuser(INDI_FOCUSER_NAME);
 }
 
 
 bool doFocuserIsConnected() {
 
-    return indiClient->isFocuserConnected(INDI_FOCUSER_NAME);
+    return mainWindow->zwoEAFFocuser->isConnected();
+//    return indiClient->isFocuserConnected(INDI_FOCUSER_NAME);
 }
 
 
 bool doFocuserGetPosition(int *position) {
 
-    char Message[300];
+//    char Message[300];
 
-    if (! indiClient->getFocuserPosition(INDI_FOCUSER_NAME, position)) {
-        sprintf(Message, "*** Warning - Can't get focuser position from focuser: %s", INDI_FOCUSER_NAME);
-        mainWindow->StatusPrint(Message);
-        return false;
-    }
-    return true;
+    return mainWindow->zwoEAFFocuser->GetPosition(position);
+
+    // if (! indiClient->getFocuserPosition(INDI_FOCUSER_NAME, position)) {
+    //     sprintf(Message, "*** Warning - Can't get focuser position from focuser: %s", INDI_FOCUSER_NAME);
+    //     mainWindow->StatusPrint(Message);
+    //     return false;
+    // }
+    // return true;
 }
 
 
 bool doFocuserGetTemperature(double *temperature) {
 
-    char Message[300];
+//    char Message[300];
 
-    if (! indiClient->getFocuserTemperature(INDI_FOCUSER_NAME, temperature)) {
-        sprintf(Message, "*** Warning - Can't get focuser temperature from focuser: %s", INDI_FOCUSER_NAME);
-        mainWindow->StatusPrint(Message);
-        return false;
-    }
-    return true;
+    return mainWindow->zwoEAFFocuser->GetTemperature(temperature);
+
+//    if (! indiClient->getFocuserTemperature(INDI_FOCUSER_NAME, temperature)) {
+//        sprintf(Message, "*** Warning - Can't get focuser temperature from focuser: %s", INDI_FOCUSER_NAME);
+//        mainWindow->StatusPrint(Message);
+//        return false;
+//    }
+//    return true;
 
 }
 
 
 bool doFocuserMoveAbs(int position) {
 
-    char Message[300];
+//    char Message[300];
 
-    if (! indiClient->moveFocuserAbsolute(INDI_FOCUSER_NAME, position)) {
-        sprintf(Message, "*** Warning - Can't move focuser: %s to absolute position: %d", INDI_FOCUSER_NAME, position);
-        mainWindow->StatusPrint(Message);
-        return false;
-    }
-    return true;
+    return mainWindow->zwoEAFFocuser->MoveAbs(position);
+
+    // if (! indiClient->moveFocuserAbsolute(INDI_FOCUSER_NAME, position)) {
+    //     sprintf(Message, "*** Warning - Can't move focuser: %s to absolute position: %d", INDI_FOCUSER_NAME, position);
+    //     mainWindow->StatusPrint(Message);
+    //     return false;
+    // }
+    // return true;
 
 }
 
 
 bool doFocuserIsMoving() {
 
-    return indiClient->isFocuserMoving(INDI_FOCUSER_NAME);
+    return mainWindow->zwoEAFFocuser->isMoving();
+//    return indiClient->isFocuserMoving(INDI_FOCUSER_NAME);
 }
 
 
 bool doFocuserSyncPosition(int position) {
 
-    char Message[300];
 
-    if (! indiClient->syncFocuser(INDI_FOCUSER_NAME, position)) {
-        sprintf(Message, "*** Warning - Can't move focuser: %s to absolute position: %d", INDI_FOCUSER_NAME, position);
-        mainWindow->StatusPrint(Message);
-        return false;
-    }
-    return true;
+    return mainWindow->zwoEAFFocuser->ResetCurPosValue(position);
+
+    // char Message[300];
+
+    // if (! indiClient->syncFocuser(INDI_FOCUSER_NAME, position)) {
+    //     sprintf(Message, "*** Warning - Can't move focuser: %s to absolute position: %d", INDI_FOCUSER_NAME, position);
+    //     mainWindow->StatusPrint(Message);
+    //     return false;
+    // }
+    // return true;
 
 }
 
@@ -1416,6 +1428,7 @@ bool QueryCCDExposureStatus(CCD *ccd, StartExposureParams2 *expose) {
     QueryCommandStatusParams  query_command_status_params;
     QueryCommandStatusResults  query_command_status_results;
     ASI_EXPOSURE_STATUS expStatus;
+    char Message[500];
 
     done = false;
     switch (ccd->make) {
@@ -1443,6 +1456,8 @@ bool QueryCCDExposureStatus(CCD *ccd, StartExposureParams2 *expose) {
                 mainWindow->StatusPrint("*** WARNING - Can't read exposure status... (QueryCCDExposureStatus)\n");
                 return true;
             }
+            sprintf(Message, "*** DEBUG - expStatus: %d", expStatus);
+            mainWindow->StatusPrint(Message);
             done = (expStatus == ASI_EXP_SUCCESS);
     }
 
@@ -1518,11 +1533,11 @@ bool GetImage(CCD *ccd, StartReadoutParams *readout, bool Light, unsigned short 
             ShowImageProgress(nullptr, 0);
             break;
         case CAMERA_MODELS_DEFINED::ZWO_ASI2600MM:
-            if (Light) {
-                ShowImageProgress("Downloading - Light Frame", 0);
-            } else {
-                ShowImageProgress("Downloading - Dark Frame", 0);
-            }
+//            if (Light) {
+//                ShowImageProgress("Downloading - Light Frame", 0);
+//            } else {
+//                ShowImageProgress("Downloading - Dark Frame", 0);
+//            }
             RunMainIteration(0.5);
             nBytesToRead = readout->height * readout->width * 2;
             success = mainWindow->asiCamera->GetImage(image_data, nBytesToRead);
@@ -1672,6 +1687,8 @@ bool snapImaging(CCD *ccd, StartExposureParams2 *expose, StartReadoutParams *rea
 
             ShowedImageProgress = false;
             if (expose->exposureTime > 100) {
+                sprintf(Message, "*** DEBUG - Starting to wait for long exposure.");
+                mainWindow->StatusPrint(Message);
                 sprintf(Message, "Exposing - %s Frame", FrameName[iFrameType]);
                 ShowImageProgress(Message, 0);
                 ShowedImageProgress = true;
@@ -1679,6 +1696,7 @@ bool snapImaging(CCD *ccd, StartExposureParams2 *expose, StartReadoutParams *rea
                     ShowImageProgress(Message, int(100.0*i/expose->exposureTime));
                     sprintf(buffer, "Expose: %4.1f%%", 100.0*i / expose->exposureTime);
                     mainWindow->SetCCDStatusText(buffer);
+                    done = QueryCCDExposureStatus(ccd, expose);
                     usleep(1000000);
                     if (progressDialog->CancelRequested) {
                         mainWindow->StatusPrint("*** INFO - Canceling acquisition on user's request\n");
@@ -1694,13 +1712,15 @@ bool snapImaging(CCD *ccd, StartExposureParams2 *expose, StartReadoutParams *rea
 
             /* wait for exposure to complete */
 
-            for (int i = 0; i < 1000; ++i) {
+            sprintf(Message, "*** DEBUG - Actually waiting for exposure.");
+            mainWindow->StatusPrint(Message);
+            for (int i = 0; i < 100; ++i) {
                 done = QueryCCDExposureStatus(ccd, expose);
                 if (done) {
                     EndCCDExposure(ccd, expose);  // digitize
                     break;
                 }
-                usleep(50000);
+                usleep(100000);
                 if (progressDialog->CancelRequested) {
                     mainWindow->StatusPrint("*** INFO - Canceling acquisition on user's request\n");
                     if (ShowedImageProgress)
@@ -1716,6 +1736,8 @@ bool snapImaging(CCD *ccd, StartExposureParams2 *expose, StartReadoutParams *rea
                 mainWindow->StatusPrint(Message);
                 ImageInProgress = false;
                 DontUpdate = false;
+                if (ShowedImageProgress)
+                    ShowImageProgress(nullptr, 0);
                 return false;
             } else {
                 sprintf(Message, "*** Info - %s frame exposure finished...\n", FrameName[iFrameType]);

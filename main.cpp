@@ -181,10 +181,10 @@ int main(int argc, char *argv[]) {
     singleSettings.y = 0;
     singleSettings.h = 0;
     singleSettings.w = 0;
-    singleSettings.biasOption = CAL_OPTION_DONTDO;
-    singleSettings.darkOption = CAL_OPTION_FROMFILE;  /* Reuse dark frames */
+    singleSettings.biasOption = CAL_OPTION_FROMFILE;
+    singleSettings.darkOption = CAL_OPTION_DONTDO;
     singleSettings.darkMethod = DARK_FRAME_METHODS::STANDARD;
-    singleSettings.flatOption = CAL_OPTION_FROMFILE;  /* Do not do flat fielding */
+    singleSettings.flatOption = CAL_OPTION_DONTDO;
     strncpy(singleSettings.ObjectName,"", sizeof(singleSettings.ObjectName));
     strncpy(singleSettings.ImageDir, DEFAULT_IMAGE_DIRECTORY, sizeof(singleSettings.ImageDir));
     strncpy(singleSettings.BiasDir, DEFAULT_IMAGE_DIRECTORY, sizeof(singleSettings.BiasDir));
@@ -232,8 +232,8 @@ int main(int argc, char *argv[]) {
     seriesSettings.y = 0;
     seriesSettings.h = 0;
     seriesSettings.w = 0;
-    seriesSettings.biasOption = CAL_OPTION_DONTDO;
-    seriesSettings.darkOption = CAL_OPTION_FROMFILE;
+    seriesSettings.biasOption = CAL_OPTION_FROMFILE;
+    seriesSettings.darkOption = CAL_OPTION_DONTDO;
     seriesSettings.darkMethod = DARK_FRAME_METHODS::STANDARD;
     seriesSettings.flatOption = CAL_OPTION_FROMFILE;
     seriesSettings.AutoBumpScope = false;
@@ -289,7 +289,8 @@ int main(int argc, char *argv[]) {
     spectraCalFrameSettings.y = 0;
     spectraCalFrameSettings.h = 0;
     spectraCalFrameSettings.w = 0;
-    spectraCalFrameSettings.biasOption = CAL_OPTION_DONTDO;
+    spectraCalFrameSettings.biasOption = CAL_OPTION_FROMFILE;
+    spectraCalFrameSettings.darkOption = CAL_OPTION_DONTDO;
     spectraCalFrameSettings.darkMethod = DARK_FRAME_METHODS::STANDARD;
     spectraCalFrameSettings.binning=1;       /* 0 = 1x1, 1 = 2x2, 2 = 3x3 */
     spectraCalFrameSettings.whichCCD = 0;    /* 0 = imaging, 1 = tracking */
@@ -307,9 +308,9 @@ int main(int argc, char *argv[]) {
     flatFrameSettings.binning=1;       /* 0 = 1x1, 1 = 2x2, 2 = 3x3 */
     flatFrameSettings.whichCCD = 0;    /* 0 = imaging, 1 = tracking */
     flatFrameSettings.exposureTime = 1.0;
-    flatFrameSettings.darkOption = CAL_OPTION_FROMFILE;
+    flatFrameSettings.darkOption = CAL_OPTION_DONTDO;
     flatFrameSettings.darkMethod = DARK_FRAME_METHODS::STANDARD;
-    flatFrameSettings.biasOption = CAL_OPTION_DONTDO;
+    flatFrameSettings.biasOption = CAL_OPTION_FROMFILE;
     flatFrameSettings.saveEachFrame = false;
     strncpy(flatFrameSettings.imageDir, DEFAULT_IMAGE_DIRECTORY, sizeof(flatFrameSettings.imageDir));
     strncpy(flatFrameSettings.BiasDir, DEFAULT_IMAGE_DIRECTORY, sizeof(flatFrameSettings.BiasDir));
@@ -335,8 +336,8 @@ int main(int argc, char *argv[]) {
     stackSettings.binning=1;       /* 0 = 1x1, 1 = 2x2, 2 = 3x3 */
     stackSettings.whichCCD = 0;    /* 0 = imaging, 1 = tracking */
     stackSettings.exposureTime = 60.0;
-    stackSettings.biasOption = CAL_OPTION_DONTDO;
-    stackSettings.darkOption = CAL_OPTION_FROMFILE;
+    stackSettings.biasOption = CAL_OPTION_FROMFILE;
+    stackSettings.darkOption = CAL_OPTION_DONTDO;
     stackSettings.flatOption = CAL_OPTION_FROMFILE;
     strncpy(stackSettings.imageDir, DEFAULT_IMAGE_DIRECTORY, sizeof(stackSettings.imageDir));
     strncpy(stackSettings.DarkDir, DEFAULT_IMAGE_DIRECTORY, sizeof(stackSettings.DarkDir));
@@ -603,16 +604,16 @@ int main(int argc, char *argv[]) {
 
 //    QThread::usleep(2000000); // Let script startup.
 
-    if (indiClient == nullptr) {
-        indiClient = new IndiClient();
-    }
-    indiClient->setServer("localhost", 7624);
+   if (indiClient == nullptr) {
+       indiClient = new IndiClient();
+   }
+   indiClient->setServer("localhost", 7624);
 
-    indiClient->watchDevice(INDI_FOCUSER_NAME);
-    indiClient->watchDevice(INDI_DOME_NAME);
-    indiClient->watchDevice(INDI_MOUNT_NAME);
+//   indiClient->watchDevice(INDI_FOCUSER_NAME);
+   indiClient->watchDevice(INDI_DOME_NAME);
+   indiClient->watchDevice(INDI_MOUNT_NAME);
 
-    indiClient->connectServer();
+   indiClient->connectServer();
 
     DontUpdate = false;
     mainWindow->show();

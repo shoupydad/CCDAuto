@@ -42,13 +42,10 @@ void SpectraObjectDialog::SetSettings(SPECTRASERIESSETTINGS *settings) {
 
     ui->ExposureDoubleSpinBox->setValue(settings->exposureTime);
 
-<<<<<<< HEAD
     // Set number of frames to acquire
 
     ui->NumFramesSpinBox->setValue(settings->numFrames);
 
-=======
->>>>>>> 76b5ed7e130f4a6dd3d4020b58dd31b235e7dd39
     // Set frame size
 
     sprintf(buffer, "%i, %i, %i, %i", settings->x, settings->y, settings->w, settings->h);
@@ -112,13 +109,10 @@ void SpectraObjectDialog::GetSettings(SPECTRASERIESSETTINGS *settings) {
 
     settings->startSeqNum = ui->StartSeqNumSpinBox->value();
 
-<<<<<<< HEAD
     // Get number of frames to acquire
 
     settings->numFrames = ui->NumFramesSpinBox->value();
 
-=======
->>>>>>> 76b5ed7e130f4a6dd3d4020b58dd31b235e7dd39
     // Get exposure time
 
     settings->exposureTime = ui->ExposureDoubleSpinBox->value();

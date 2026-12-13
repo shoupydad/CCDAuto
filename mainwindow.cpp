@@ -26,7 +26,7 @@ MainWindow::MainWindow(QWidget *parent) :
     sxpress = new SXpress();
     asiCamera = new ASICamera();
 //    roboFocuser = new RoboFocuser();
-//    zwoEAFFocuser = new ZwoEAF();
+    zwoEAFFocuser = new ZwoEAF();
     mainTimer = new QTimer(this);
     connect(mainTimer, SIGNAL(timeout()), this, SLOT(updateStatusInfo()));
     mainTimer->start(1000);

@@ -10,6 +10,7 @@
 #include "mount.h"
 #include "sxpress.h"
 #include "asicamera.h"
+#include "zwoeaf.h"
 
 namespace Ui {
 class MainWindow;
@@ -88,6 +89,7 @@ public:
     InstrumentController *instrumentController;
     SXpress *sxpress;
     ASICamera *asiCamera;
+    ZwoEAF *zwoEAFFocuser;
     bool DontUpdateMount;
     bool DontUpdateCCD;
     bool DontUpdateDome;

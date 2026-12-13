@@ -5788,7 +5788,9 @@ void DoSpectraCalFrameSeries(void) {
 
         CancelCurrentAcquire = false;
         progressDialog->CancelRequested = false;
+        DontShowImageProgress = true;
         snapImaging(ccd, &expose, &readout, iptr);
+        DontShowImageProgress = false;
         if (progressDialog->CancelRequested || StopSeries) {
             for (iframe=0; iframe<numFrames; iframe++) {  // Free up spectra cal frame memory
                 free(calFrames[iframe].light_frame.frame);
